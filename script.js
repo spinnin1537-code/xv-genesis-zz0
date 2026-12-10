@@ -7,13 +7,13 @@
 /* ---------- CONFIGURACIÓN (edita solo esta parte) ---------- */
 const CONFIG = {
   // Hora del evento en formato 24 h, por ejemplo "19:00". Vacío = "Por confirmar".
-  hora: '',
+  hora: '18:00',
   // Texto que verán los invitados, por ejemplo "7:00 p. m.". Vacío = "Por confirmar".
-  horaTexto: '',
+  horaTexto: '6:00 PM',
   // Enlace de Google Maps (pega aquí el enlace de "Compartir" del lugar). Vacío = aviso.
-  mapsUrl: '',
+  mapsUrl: 'https://maps.app.goo.gl/YqAN113HvuFirEak6',
   // Texto de dirección (opcional). Si lo llenas, reemplaza el aviso de "dirección próximamente".
-  direccion: '',
+  direccion: 'Club De Leones',
   // Correo que recibe las confirmaciones (FormSubmit).
   correo: 'spinnin11771@gmail.com',
   // Máximo de fotos a buscar: imagenes/foto-1.jpg, foto-2.jpg ... foto-N.jpg
