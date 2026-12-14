@@ -6,18 +6,14 @@
 
 /* ---------- CONFIGURACIÓN (edita solo esta parte) ---------- */
 const CONFIG = {
-  // Hora del evento en formato 24 h, por ejemplo "19:00". Vacío = "Por confirmar".
+  // Hora de la ceremonia (24 h): 18:00 = 6:00 p. m. La cuenta regresiva llega a esta hora.
   hora: '18:00',
-  // Texto que verán los invitados, por ejemplo "7:00 p. m.". Vacío = "Por confirmar".
-  horaTexto: '6:00 PM',
   // Enlace de Google Maps (pega aquí el enlace de "Compartir" del lugar). Vacío = aviso.
-  mapsUrl: 'https://maps.app.goo.gl/YqAN113HvuFirEak6',
+  mapsUrl: '',
   // Texto de dirección (opcional). Si lo llenas, reemplaza el aviso de "dirección próximamente".
-  direccion: 'Club De Leones',
+  direccion: '',
   // Correo que recibe las confirmaciones (FormSubmit).
-  correo: 'spinnin11771@gmail.com',
-  // Máximo de fotos a buscar: imagenes/foto-1.jpg, foto-2.jpg ... foto-N.jpg
-  maxFotos: 12
+  correo: 'spinnin11771@gmail.com'
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -158,45 +154,42 @@ cuenta();
 cuentaTimer = setInterval(cuenta, 1000);
 
 /* ---------- Información del evento ---------- */
-if (CONFIG.horaTexto) $('#horaEvento').textContent = CONFIG.horaTexto;
 if (CONFIG.direccion) $('#notaDireccion').textContent = CONFIG.direccion;
 $('#btnMapa').addEventListener('click', () => {
   if (CONFIG.mapsUrl) window.open(CONFIG.mapsUrl, '_blank', 'noopener');
   else aviso('El enlace del mapa y la dirección exacta se compartirán muy pronto.');
 });
 
-/* ---------- Galería + visor ---------- */
+/* ---------- Fotografías intercaladas + visor ---------- */
+// Hay 5 bandas de foto en index.html (data-foto="1" a "5"); cada una busca imagenes/foto-N.jpg.
+// Si una foto no existe, su banda queda oculta y no se ve ningún hueco.
 const fotos = [];
 let actual = 0, ultimoFoco = null;
 const visor = $('#visor'), vImg = $('#vImg');
 
-function cargarGaleria() {
-  const probar = n => new Promise(res => {
-    const im = new Image();
-    im.decoding = 'async';
-    im.onload = () => res(im);
-    im.onerror = () => res(null);
-    im.src = `imagenes/foto-${n}.jpg`;
-  });
-  Promise.all(Array.from({ length: CONFIG.maxFotos }, (_, i) => probar(i + 1))).then(res => {
-    const grid = $('#galeriaGrid');
-    res.forEach((im, i) => {
-      if (!im) return;
-      const n = fotos.push(im.src) - 1;
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'foto';
-      b.setAttribute('aria-label', `Ver fotografía ${n + 1}`);
+function cargarFotos() {
+  const bandas = [...document.querySelectorAll('.foto-banda')];
+  Promise.all(bandas.map((banda, i) => new Promise(resolve => {
+    const src = `imagenes/foto-${i + 1}.jpg`;
+    const prueba = new Image();
+    prueba.onload = () => resolve({ banda, src });
+    prueba.onerror = () => resolve(null);
+    prueba.src = src;
+  }))).then(lista => {
+    lista.filter(Boolean).forEach(({ banda, src }) => {
+      const n = fotos.push(src) - 1;
+      const marco = $('.marco-foto', banda), im = $('img', marco);
+      im.src = src;
       im.alt = `Fotografía ${n + 1} de Génesis`;
-      im.loading = 'lazy';
-      b.appendChild(im);
-      b.addEventListener('click', () => abrirVisor(n, b));
-      grid.appendChild(b);
+      marco.setAttribute('aria-label', `Ampliar fotografía ${n + 1}`);
+      marco.addEventListener('click', () => abrirVisor(n, marco));
+      banda.hidden = false;
     });
-    $('#galeriaVacia').hidden = fotos.length > 0;
   });
 }
 function mostrar(n) {
   actual = (n + fotos.length) % fotos.length;
+  $('#vPrev').hidden = $('#vNext').hidden = fotos.length < 2;
   vImg.classList.remove('listo');
   vImg.onload = () => vImg.classList.add('listo');
   vImg.src = fotos[actual];
@@ -234,7 +227,7 @@ visor.addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - x0; x0 = null;
   if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
 }, { passive: true });
-cargarGaleria();
+cargarFotos();
 
 /* ---------- Confirmación de asistencia (FormSubmit) ---------- */
 const form = $('#formRsvp'), res = $('#resultado'), btnEnv = $('#btnEnviar');

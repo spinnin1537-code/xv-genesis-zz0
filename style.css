@@ -117,9 +117,10 @@ blockquote footer{margin-top:1.4rem;font-size:1rem;color:#6b4a2a;letter-spacing:
 .cuenta-fin{font-family:var(--serif);font-size:1.5rem;margin-top:1.5rem;color:var(--champan)}
 
 /* Evento */
-.datos{display:grid;gap:1.8rem;margin:1rem 0 2rem}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 1rem;margin:1rem 0 2rem}
+.datos .ancho{grid-column:1/-1}
 .datos h3{font-size:1.1rem;font-style:italic;color:var(--oro);font-weight:500;margin-bottom:.2rem}
-.datos p{font-family:var(--serif);font-size:1.7rem;color:var(--borgona)}
+.datos p{font-family:var(--serif);font-size:clamp(1.4rem,5.4vw,1.7rem);color:var(--borgona)}
 .nota{font-size:.98rem;color:#6b4a2a;margin-bottom:1.6rem}
 .vino .nota{color:var(--suave)}
 .btn{display:inline-block;color:var(--borgona);background:transparent;border:1px solid var(--borgona);padding:.9rem 2rem;border-radius:999px;letter-spacing:.1em;font-size:.95rem;font-weight:400;transition:background .3s,color .3s,transform .3s}
@@ -128,20 +129,31 @@ blockquote footer{margin-top:1.4rem;font-size:1rem;color:#6b4a2a;letter-spacing:
 .btn.solido:hover{background:var(--carmesi);border-color:var(--carmesi)}
 .btn:disabled{opacity:.6;cursor:wait;transform:none}
 
-/* Galería */
-.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:1.4rem}
-.foto{position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid rgba(217,185,122,.5);padding:0;background:var(--hondo);border-radius:.3rem}
-.foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-.foto:hover img{transform:scale(1.05)}
-.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(43,5,15,.45))}
+/* Fotografías intercaladas */
+.foto-banda{position:relative;z-index:2;display:flex;justify-content:center;padding:clamp(3rem,9vw,5rem) 1.5rem}
+.foto-banda[hidden]{display:none}
+.marco-foto{display:block;overflow:hidden;width:min(78vw,21rem);padding:10px;background:transparent;border:1px solid var(--oro);border-radius:999px 999px 6px 6px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.marco-foto img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 2px 2px;transition:transform .9s ease}
+.marco-foto:hover img{transform:scale(1.04)}
 .visor{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(20,2,8,.95);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 .visor.abierto{opacity:1;visibility:visible}
 .visor img{max-width:92vw;max-height:84vh;border:1px solid rgba(217,185,122,.6);box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.92);opacity:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .45s}
 .visor.abierto img.listo{transform:none;opacity:1}
 .v-btn{position:absolute;background:rgba(43,5,15,.7);color:var(--champan);border:1px solid var(--champan);width:2.8rem;height:2.8rem;border-radius:50%;font-size:1.7rem;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
+.v-btn[hidden]{display:none}
 .v-btn:hover{background:var(--champan);color:var(--hondo)}
 .v-cerrar{top:max(1rem,env(safe-area-inset-top));right:1rem}
 .v-prev{left:.6rem;top:50%;translate:0 -50%}.v-next{right:.6rem;top:50%;translate:0 -50%}
+
+/* Vestimenta y regalo */
+.vest-titulo{font-family:var(--serif);font-size:clamp(2rem,8vw,2.8rem);font-style:italic;color:var(--amarillo);margin-top:.6rem}
+.colores{display:flex;justify-content:center;gap:2.4rem;margin:1.8rem 0 1.2rem}
+.color{display:flex;flex-direction:column;align-items:center;gap:.6rem;font-size:.95rem;color:var(--suave)}
+.muestra{position:relative;width:3.6rem;height:3.6rem;border-radius:50%;border:1px solid rgba(251,245,230,.5)}
+.muestra.oro{background:linear-gradient(135deg,#f1dca4,#b98a3e)}
+.muestra.rojo{background:radial-gradient(circle at 35% 30%,#e0334f,#9a0f28)}
+.muestra::after{content:"";position:absolute;left:-7px;right:-7px;top:50%;height:2px;background:var(--marfil);box-shadow:0 0 0 1px rgba(43,5,15,.7);transform:rotate(-45deg)}
+.sobre{display:block;width:90px;height:64px;margin:0 auto 1.2rem}
 
 /* Formulario */
 .rsvp{text-align:left;margin-top:1.6rem;background:var(--marfil);border:1px solid var(--oro);padding:clamp(1.3rem,5vw,2.2rem);border-radius:.4rem;box-shadow:0 0 0 6px rgba(196,160,98,.15)}
@@ -169,9 +181,9 @@ blockquote footer{margin-top:1.4rem;font-size:1rem;color:#6b4a2a;letter-spacing:
 .js .revela.visto{opacity:1;transform:none}
 
 @media (min-width:720px){
-  .datos{grid-template-columns:repeat(3,1fr);gap:0}
+  .datos{grid-template-columns:repeat(4,1fr);gap:0}
+  .datos .ancho{grid-column:auto}
   .datos>div+div{border-left:1px solid rgba(196,160,98,.6)}
-  .galeria{grid-template-columns:repeat(3,1fr);gap:.9rem}
   .rsvp fieldset{grid-template-columns:1fr 1fr}
   .padres{flex-direction:row;justify-content:center;gap:2rem;align-items:center}
   .orn.vert{transform:rotate(90deg);width:80px;margin:0}

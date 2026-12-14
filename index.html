@@ -99,13 +99,18 @@
     <a class="bajar" href="#invitacion" aria-label="Continuar a la invitación"><span></span></a>
   </section>
 
+  <!-- FOTO 1 -->
+  <section class="foto-banda oscura" data-foto="1" hidden aria-label="Fotografía de Génesis">
+    <button type="button" class="marco-foto revela" aria-label="Ampliar fotografía"><img alt="Fotografía de Génesis" width="800" height="1000" decoding="async"></button>
+  </section>
+
   <!-- MENSAJE -->
   <section class="seccion claro" id="invitacion" aria-labelledby="t-inv">
     <div class="interior revela">
       <h2 id="t-inv" class="script-t">Estás invitado</h2>
       <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
       <p class="parrafo">Hay noches que se quedan para siempre en la memoria, y quiero que esta sea una de ellas.</p>
-      <p class="parrafo">Con el corazón lleno de gratitud, te invito a celebrar mis XV años rodeada de las personas que más quiero: mi familia y mis amigos. Acompáñame en una noche de música, baile y recuerdo.</p>
+      <p class="parrafo">Con el corazón lleno de gratitud, te invito a celebrar mis XV años rodeada de las personas que más quiero: mi familia y mis amigos. Acompáñame en una noche de música, baile y recuerdos, donde tu presencia será mi mejor regalo.</p>
     </div>
   </section>
 
@@ -117,10 +122,15 @@
       <div class="padres">
         <div><p class="rol">Papá</p><p class="nombre-p">Domingo Alegría Martínez</p></div>
         <svg class="orn vert" aria-hidden="true"><use href="#orn"/></svg>
-        <div><p class="rol">Mamá</p><p class="nombre-p">Claudia González Blanco</p></div>
+        <div><p class="rol">Mamá</p><p class="nombre-p">Claudia Inés González Blanco</p></div>
       </div>
       <svg class="ramo espejo" aria-hidden="true"><use href="#ramo"/></svg>
     </div>
+  </section>
+
+  <!-- FOTO 2 -->
+  <section class="foto-banda claro" data-foto="2" hidden aria-label="Fotografía de Génesis">
+    <button type="button" class="marco-foto revela" aria-label="Ampliar fotografía"><img alt="Fotografía de Génesis" width="800" height="1000" decoding="async"></button>
   </section>
 
   <!-- CITA BÍBLICA -->
@@ -149,29 +159,61 @@
     </div>
   </section>
 
+  <!-- FOTO 3 -->
+  <section class="foto-banda vino" data-foto="3" hidden aria-label="Fotografía de Génesis">
+    <button type="button" class="marco-foto revela" aria-label="Ampliar fotografía"><img alt="Fotografía de Génesis" width="800" height="1000" decoding="async"></button>
+  </section>
+
   <!-- INFORMACIÓN DEL EVENTO -->
   <section class="seccion claro" id="evento" aria-labelledby="t-evento">
     <div class="interior ancho revela">
       <h2 id="t-evento" class="script-t">Dónde y cuándo</h2>
       <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
       <div class="datos">
-        <div><h3>Fecha</h3><p>3 de enero de 2027</p></div>
-        <div><h3>Hora</h3><p id="horaEvento">Por confirmar</p></div>
-        <div><h3>Lugar</h3><p>Club de Leones</p></div>
+        <div class="ancho"><h3>Fecha</h3><p>3 de enero de 2027</p></div>
+        <div><h3>Ceremonia</h3><p>6:00 p. m.</p></div>
+        <div><h3>Recepción</h3><p>8:00 p. m.</p></div>
+        <div class="ancho"><h3>Lugar</h3><p>Club de Leones</p></div>
       </div>
       <p class="nota" id="notaDireccion">La dirección exacta se compartirá muy pronto.</p>
       <button type="button" class="btn" id="btnMapa">Abrir en Google Maps</button>
     </div>
   </section>
 
-  <!-- GALERÍA -->
-  <section class="seccion vino" id="galeria" aria-labelledby="t-gal">
-    <div class="interior ancho revela">
-      <h2 id="t-gal" class="script-t">Momentos de Génesis</h2>
+  <!-- VESTIMENTA -->
+  <section class="seccion vino" id="vestimenta" aria-labelledby="t-vest">
+    <div class="interior revela">
+      <h2 id="t-vest" class="script-t">Código de vestimenta</h2>
       <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
-      <div class="galeria" id="galeriaGrid"></div>
-      <p class="nota" id="galeriaVacia" hidden>Muy pronto compartiremos aquí las fotografías de Génesis.</p>
+      <p class="vest-titulo">Formal</p>
+      <p class="parrafo">Te pedimos vestir de forma elegante para acompañarnos en esta noche especial.</p>
+      <div class="colores" aria-hidden="true">
+        <div class="color"><span class="muestra oro"></span><span>Dorado</span></div>
+        <div class="color"><span class="muestra rojo"></span><span>Rojo</span></div>
+      </div>
+      <p class="nota">Por favor evita el dorado y el rojo: son los colores reservados para la quinceañera.</p>
     </div>
+  </section>
+
+  <!-- FOTO 4 -->
+  <section class="foto-banda claro" data-foto="4" hidden aria-label="Fotografía de Génesis">
+    <button type="button" class="marco-foto revela" aria-label="Ampliar fotografía"><img alt="Fotografía de Génesis" width="800" height="1000" decoding="async"></button>
+  </section>
+
+  <!-- REGALO -->
+  <section class="seccion crema" id="regalo" aria-labelledby="t-reg">
+    <div class="interior revela">
+      <svg class="sobre" viewBox="0 0 90 64" aria-hidden="true"><rect x="2" y="6" width="86" height="54" rx="4" fill="#fbf5e6" stroke="#b08a4a" stroke-width="1.6"/><path d="M3 9l42 30L87 9" fill="none" stroke="#b08a4a" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 58l31-28M87 58L56 30" fill="none" stroke="#b08a4a" stroke-width="1.2" opacity=".6"/><circle cx="45" cy="39" r="7" fill="#b4132f"/><path d="M45 35.5c3 0 4.5 2 3 4.2-1.2 1.6-3 1.8-3 1.8s-1.8-.2-3-1.8c-1.5-2.2 0-4.2 3-4.2z" fill="none" stroke="#fbf5e6" stroke-width="1"/></svg>
+      <h2 id="t-reg" class="script-t">Lluvia de sobres</h2>
+      <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+      <p class="parrafo">Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, será en forma de lluvia de sobres.</p>
+      <p class="parrafo">Gracias por acompañarme y por tu cariño.</p>
+    </div>
+  </section>
+
+  <!-- FOTO 5 -->
+  <section class="foto-banda oscura" data-foto="5" hidden aria-label="Fotografía de Génesis">
+    <button type="button" class="marco-foto revela" aria-label="Ampliar fotografía"><img alt="Fotografía de Génesis" width="800" height="1000" decoding="async"></button>
   </section>
 
   <!-- CONFIRMACIÓN -->
