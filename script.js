@@ -9,9 +9,9 @@ const CONFIG = {
   // Hora de la ceremonia (24 h): 18:00 = 6:00 p. m. La cuenta regresiva llega a esta hora.
   hora: '18:00',
   // Enlace de Google Maps (pega aquí el enlace de "Compartir" del lugar). Vacío = aviso.
-  mapsUrl: '',
+  mapsUrl: 'https://maps.app.goo.gl/yTW9Sn5rywWjKdyh7',
   // Texto de dirección (opcional). Si lo llenas, reemplaza el aviso de "dirección próximamente".
-  direccion: '',
+  direccion: 'Club de Leones',
   // Correo que recibe las confirmaciones (FormSubmit).
   correo: 'spinnin11771@gmail.com'
 };
